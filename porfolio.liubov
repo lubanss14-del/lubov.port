@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nikonova Liubov — PM portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8faff;
+      color: #1a1a2e;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 1.5rem 2rem;
+      border-radius: 24px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+      margin-bottom: 3rem;
+    }
+    .logo h1 {
+      font-size: 1.6rem;
+      font-weight: 600;
+    }
+    .logo span {
+      color: #2563eb;
+    }
+    .tagline {
+      color: #4b5563;
+      font-weight: 500;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #2563eb;
+      color: #2563eb;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      background: #2563eb;
+      color: white;
+    }
+    /* Manifest */
+    .manifest {
+      background: white;
+      padding: 2rem 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+      margin-bottom: 3rem;
+      border-left: 6px solid #2563eb;
+    }
+    .manifest h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .manifest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .manifest-item {
+      background: #f1f5f9;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+    .manifest-item strong {
+      display: block;
+      font-weight: 600;
+      color: #2563eb;
+    }
+    /* Section title */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 3rem 0 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: #e2e8f0;
+    }
+    /* Case cards */
+    .case {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+      transition: transform 0.15s;
+      border: 1px solid transparent;
+    }
+    .case:hover {
+      border-color: #2563eb30;
+      transform: translateY(-3px);
+    }
+    .case h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .case-sub {
+      color: #2563eb;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+      background: #eef2ff;
+      padding: 0.2rem 1rem;
+      border-radius: 20px;
+    }
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 2rem;
+      margin: 1.2rem 0;
+    }
+    .case-grid .label {
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .case-grid .value {
+      color: #334155;
+    }
+    .case .highlight {
+      background: #fef9c3;
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      margin: 1rem 0 0;
+      border-left: 4px solid #eab308;
+      font-weight: 500;
+    }
+    .case .screenshot-placeholder {
+      background: #eef2ff;
+      padding: 1rem;
+      border-radius: 16px;
+      text-align: center;
+      color: #2563eb;
+      font-weight: 500;
+      margin-top: 1rem;
+      border: 2px dashed #b9d0f0;
+    }
+    /* Communication block */
+    .comm-block {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+      margin: 2rem 0;
+    }
+    .comm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .comm-item {
+      background: #f1f5f9;
+      padding: 1rem;
+      border-radius: 16px;
+    }
+    .comm-item strong {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    /* Contact form */
+    .contact {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+      margin-top: 3rem;
+    }
+    .contact p.note {
+      background: #dbeafe;
+      padding: 0.8rem 1.2rem;
+      border-radius: 40px;
+      display: inline-block;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      color: #1e40af;
+    }
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 500px;
+    }
+    .contact input, .contact textarea {
+      padding: 0.8rem 1rem;
+      border-radius: 16px;
+      border: 1px solid #d1d5db;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .contact button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .contact button:hover {
+      background: #1d4ed8;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 4rem;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+    /* responsive */
+    @media (max-width: 700px) {
+      .header {
+        flex-direction: column;
+        align-items: start;
+        gap: 1rem;
+      }
+      .case-grid {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+      .manifest-grid, .comm-grid {
+        grid-template-columns: 1fr;
+      }
+      .section-title {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <h1>Алексей <span>Воронов</span></h1>
+      <div class="tagline">project manager  </div>
+    </div>
+    <a href="#" class="btn-outline">Скачать резюме (PDF)</a>
+  </header>
+
+  <!-- MANIFEST -->
+  <section class="manifest">
+    <h2>⚡ Мой управленческий манифест</h2>
+    <div class="manifest-grid">
+      <div class="manifest-item"><strong>Регламент</strong> Дейлики (15 мин) + демо по средам. Остальное — асинхронно в Slack.</div>
+      <div class="manifest-item"><strong>Принцип</strong> Никаких устных договорённостей — всё в Notion/Confluence.</div>
+      <div class="manifest-item"><strong>Зона ответственности</strong> Переговоры с заказчиком и снятие блокеров с команды.</div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <h2 class="section-title">📌 Кейсы</h2>
+
+  <!-- Кейс 1 -->
+  <div class="case">
+    <h3>Спасение горящего релиза</h3>
+    <div class="case-sub">Кризис-менеджмент</div>
+    <div class="case-grid">
+      <span class="label">Ситуация:</span><span class="value">Проект отстал на 14 дней, команда перегорела из-за хаоса.</span>
+      <span class="label">Задача:</span><span class="value">Сдать релиз в новый дедлайн без потери качества.</span>
+      <span class="label">Действие:</span><span class="value">Вырезал 20% фич (MVP), заморозил бэклог, перевёл заказчика на Loom-видео, ввёл «тихие часы» без звонков.</span>
+      <span class="label">Результат:</span><span class="value">Релиз сдан всего на 2 дня позже (вместо 14!), команда осталась.</span>
+    </div>
+    <div class="highlight">✅ Удалёнка: сократил созвоны на 70%, переведя фидбек в асинхронные видео.</div>
+    <div class="screenshot-placeholder">📊 Скриншот: Берндаун-чарт (красная линия резко уходит вниз)</div>
+  </div>
+
+  <!-- Кейс 2 -->
+  <div class="case">
+    <h3>Внедрение системы с нуля</h3>
+    <div class="case-sub">Систематизация</div>
+    <div class="case-grid">
+      <span class="label">Ситуация:</span><span class="value">Всё в Telegram и Excel — задачи терялись, онбординг 2 месяца.</span>
+      <span class="label">Задача:</span><span class="value">Настроить прозрачную систему за 3 недели без остановки текучки.</span>
+      <span class="label">Действие:</span><span class="value">Создал Wiki в Notion, настроил Jira + Slack-уведомления, ввёл еженедельный апдейт в 3 пунктах.</span>
+      <span class="label">Результат:</span><span class="value">Онбординг сократился до 2 недель (-60%), сэкономил 10 часов в неделю.</span>
+    </div>
+    <div class="highlight">✅ Удалёнка: все процессы прозрачны для распределённой команды.</div>
+    <div class="screenshot-placeholder">📁 Скриншот: структура Notion с папками и доска Jira</div>
+  </div>
+
+  <!-- Кейс 3 -->
+  <div class="case">
+    <h3>Работа с распределённой «сборной солянкой»</h3>
+    <div class="case-sub">Коммуникация</div>
+    <div class="case-grid">
+      <span class="label">Ситуация:</span><span class="value">Команда в часовых поясах +2 и +4 от МСК — постоянные переписки.</span>
+      <span class="label">Задача:</span><span class="value">Наладить hand-off, чтобы никто не ждал ответа 6 часов.</span>
+      <span class="label">Действие:</span><span class="value">Ввёл 1 созвон в 12:00 МСК (общее окно), завёл Miro-доску для комментариев, назначил «дежурного по коммуникации».</span>
+      <span class="label">Результат:</span><span class="value">Время ответа снизилось с 6 ч до 30 мин, спринты выполняются на 100%.</span>
+    </div>
+    <div class="highlight">✅ Удалёнка: асинхронное взаимодействие через Miro и чёткий ритуал.</div>
+    <div class="screenshot-placeholder">🖼️ Скриншот: Miro-доска с наклейками и комментариями</div>
+  </div>
+
+  <!-- COMMUNICATION STRATEGY -->
+  <h2 class="section-title">📡 Коммуникационная стратегия</h2>
+  <div class="comm-block">
+    <div class="comm-grid">
+      <div class="comm-item"><strong>Чекпоинты</strong> Отчёты по пятницам в 18:00 МСК: «Что сделано», «Что горит», «Помощь от заказчика».</div>
+      <div class="comm-item"><strong>Встречи</strong> Постоянная Zoom-комната для форс-мажоров (ссылка всегда активна).</div>
+      <div class="comm-item"><strong>Кризис</strong> Если пропал интернет — выхожу на связь через телефон за 5 минут.</div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="contact">
+    <p class="note">📱 Если вы жмёте эту кнопку в нерабочее время — отвечу в течение 2 часов (удалёнка = гибкость).</p>
+    <h2 style="margin-bottom: 1rem;">Свяжитесь со мной</h2>
+    <form id="contactForm">
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="email" placeholder="Ваш email" required>
+      <textarea rows="4" placeholder="Опишите проект или задачу..."></textarea>
+      <button type="submit">Отправить →</button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    © 2026 Алексей Воронов · Удалённый PM · <a href="#" style="color:#2563eb;text-decoration:none;">Telegram</a> · <a href="#" style="color:#2563eb;text-decoration:none;">LinkedIn</a>
+  </footer>
+</div>
+
+<script>
+  // Просто демо — предотвращаем отправку формы
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Спасибо! Я свяжусь с вами в ближайшее время (обычно в течение 2 часов).');
+    this.reset();
+  });
+</script>
+</body>
+</html>
